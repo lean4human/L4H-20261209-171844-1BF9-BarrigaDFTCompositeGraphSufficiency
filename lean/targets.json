@@ -24,6 +24,30 @@
           "value": "回答此题可判定在所猜想的边数区间内，仅凭边数能否保证合数维连通图存在单段傅里叶变换实现。"
         }
       },
+      "review": {
+        "boundary_cases": "Both endpoints are included. Dimensions 6, 8, 9 and 10 give allowances 2, 3, 4 and 5. For n ≥ 6 the complete-graph lower count is at least the allowance before subtraction.",
+        "correspondence": {
+          "conclusion": "For each eligible graph, the exponential of the complex generator from one real symmetric support matrix becomes the normalized DFT after independent input and output phase shifts and port relabeling.",
+          "correspondence": "The inclusive finite count gives the allowance, binomial coefficients give complete-graph edge counts and the same existential witnesses serve all entries of the Fourier identity.",
+          "definitions": "The §III graph model assigns one mode per vertex and one off-diagonal coupling per edge. Equations (2) and (4) fix the evolution and Fourier kernel. Phases and port permutations appear in §II.A and §III.A.",
+          "hypotheses": "The dimension is at least six and nonprime. The simple graph on that many vertices is connected and its unordered edge count lies in the stated inclusive interval.",
+          "reviewer": "site-review-DPogQ0tINtXEvJITd7WR-Tnj7CfPU14AXtkzrC5htTk",
+          "scope": "The audit covers Eq. (41). The prime case, sparse composite case, polygonal model, and physical layout conditions have their own scopes. The numerical searches and analytic examples have finite scope.",
+          "source_statement": "The second bullet in §III.D, p. 11, states that the DFT arises from every graph in the closed edge interval of Eq. (41), with an allowance starting at dimension six."
+        },
+        "dependencies": "The frozen file imports Mathlib for finite graph cardinality and adjacency, permutations, square complex matrix algebra and scalar real and complex functions.",
+        "domains": "The dimensions are natural, indices belong to Fin n, coupling coefficients and phase angles are real, and the exponential and Fourier matrices have complex entries.",
+        "evidence": {
+          "audit_sha256": "c59afc835a44ebcdb61bc1caf5072b1db7e8327c79cb468f1fb03cf4460b5b98",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e53ecd80e098a7b3d3169c7067dd8088e9d817f98b87d1a765354d10528599a3"
+        },
+        "nonvacuity": "Complete graphs meet the antecedent at every eligible dimension. At dimension six a six-cycle with two added chords meets the lower edge bound.",
+        "preparer": "site-publication-77804e61f7b26f69f381538d5f646fe8ece00b9a",
+        "reviewer": "site-review-DPogQ0tINtXEvJITd7WR-Tnj7CfPU14AXtkzrC5htTk",
+        "source_sha256": "7173651663fce5aa1602ad5fe06323daa7beb3b145cc834b6fa34489784dff35",
+        "target_digest": "c669055887b4074ef597fb967235d45f20ea636224586cc81293c3b47210a6db"
+      },
       "source": {
         "authors": [
           "Edgar Barriga",
@@ -40,7 +64,7 @@
         "revision": "77804e61f7b26f69f381538d5f646fe8ece00b9a",
         "sha256": "7173651663fce5aa1602ad5fe06323daa7beb3b145cc834b6fa34489784dff35"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c669055887b4074ef597fb967235d45f20ea636224586cc81293c3b47210a6db"
     }
   }

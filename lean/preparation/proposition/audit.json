@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The allowances at dimensions 6, 8, 9 and 10 are 2, 3, 4 and 5. The p. 11 discussion gives these successive values.",
+      "clause": "composite-dimensions-and-allowance",
+      "conclusion": "The allowance increases by one at each successive composite dimension and applies at the lower endpoint of Eq. (41).",
+      "definitions": "Finset.range (n + 1) includes n. One plus the count of nonprime m with 6 ≤ m ≤ n gives the allowance.",
+      "dependencies": "The finite count relies on Mathlib natural primality and Finset range, filter and cardinality.",
+      "hypotheses": "For n at least six, Nat.Prime fails exactly at composite n. Zero, one and dimension four are outside the specified sequence.",
+      "nonvacuity": "Six is eligible and the complete graph meets the other hypotheses at each eligible dimension.",
+      "quantifiers": "The target ranges over all natural dimensions n, then requires both 6 ≤ n and nonprimality.",
+      "scope_and_credit": "Barriga et al., §III.D second bullet, give the allowance sequence. The table discussion treats four as an observation at the Eq. (40) threshold.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The allowance is at most n − 4, at most (n − 1) choose 2, so natural subtraction does not truncate. The intervals at 6, 8, 9 and 10 are [8,15], [18,28], [24,36] and [31,45].",
+      "clause": "edge-interval-sufficiency",
+      "conclusion": "Connectivity and the edge inequalities imply the existence of a one-stage DFT realization. This is the sufficiency asserted after Eq. (41).",
+      "definitions": "Nat.card G.edgeSet counts each unordered edge once and Nat.choose m 2 counts the edges of K_m.",
+      "dependencies": "SimpleGraph fixes loopless undirected adjacency. Transporting matrix indices and port permutations under relabeling reconciles Fin n with the paper’s unlabeled graphs.",
+      "hypotheses": "The graph is simple and path-connected. Both endpoints are included and the allowance reduces only the lower endpoint.",
+      "nonvacuity": "The complete graph attains the upper endpoint. At n = 6, a cycle with two distinct chords attains the lower endpoint.",
+      "quantifiers": "For every eligible dimension the implication ranges over every graph G on Fin n, with the realization allowed to depend on G.",
+      "scope_and_credit": "Barriga et al., §III.D, p. 11, give Eq. (41) as a conjecture. Eq. (40) is prime-dimensional and Eq. (42) concerns sparse realizations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition j ≠ k excludes the diagonal from the support equivalence. Testing both orders of an edge is consistent with symmetry.",
+      "clause": "labeling-and-coupling-support",
+      "conclusion": "The matrix witnesses the specified support and its diagonal entries give free real propagation constants.",
+      "definitions": "Fin n gives the labels 0 through n−1. The relation G.Adj relates precisely the endpoints of an edge.",
+      "dependencies": "Mathlib Matrix supplies entries at pairs of vertices and SimpleGraph.Adj gives symmetric loopless adjacency.",
+      "hypotheses": "C is real and symmetric. The biconditional requires a nonzero entry on each edge and zero on each off-diagonal nonedge.",
+      "nonvacuity": "Every finite simple graph has a support matrix with ones on edges and zeros elsewhere. The exponential identity is a further requirement.",
+      "quantifiers": "For each eligible graph there is one real matrix. Symmetry is universal and support is tested for each pair of distinct indices.",
+      "scope_and_credit": "Barriga et al., §II.A Eq. (1) and §III, identify vertices with modes and edges with couplings. §III.E applies the experimental filters separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive length is absorbed by scaling or chosen as one. An identity propagator cannot be turned into a dense DFT by these port and phase operations.",
+      "clause": "single-matrix-evolution",
+      "conclusion": "One whole-matrix exponential supplies U for the subsequent phase and permutation identity.",
+      "definitions": "The complex generator has entries −i times the real coupling. The matrix exponential uses the length-normalized C.",
+      "dependencies": "Square complex matrices form the algebra for the exponential, and Complex.I and coercions give the complex generator.",
+      "hypotheses": "The stage has constant coefficients and the propagation length has been absorbed into the coupling and diagonal entries.",
+      "nonvacuity": "Arbitrary real coefficients on the specified support remain available with unit interaction length.",
+      "quantifiers": "For the same C chosen for G, the generator A is defined for each index pair and its exponential determines U.",
+      "scope_and_credit": "Barriga et al., §II.A Eqs. (2)–(3) and the surrounding text, define the evolution and absorb the propagation length into the coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identity permutations and zero phases are allowed. The equality also includes the first and last rows and columns.",
+      "clause": "phase-and-port-equivalence",
+      "conclusion": "Every adjusted entry must equal the Fourier entry exactly. The comparison checks the complex numbers themselves.",
+      "definitions": "Row permutations label outputs, column permutations label inputs, and two diagonal unitary matrices prescribe the scalar phases.",
+      "dependencies": "Equiv.Perm supplies the bijections and Complex.exp of i times a real angle supplies each unit phase.",
+      "hypotheses": "Each permutation is a bijection on Fin n. Each output phase depends only on j and each input phase only on k.",
+      "nonvacuity": "Both permutation types have an identity and the phase functions may be zero, so witness types have elements. The matrix equality still has to be established.",
+      "quantifiers": "There exist two permutations and two phase functions. These four witnesses work simultaneously for every j and k.",
+      "scope_and_credit": "Barriga et al., §II.A following Eq. (17), describe row and column relabeling. §III.A uses phase and permutation equivalence around Eq. (33).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If one index is zero, the phase factor is one and the entry is 1/√n. The same kernel applies through index n−1.",
+      "clause": "normalized-fourier-entries",
+      "conclusion": "The kernel fixes the normalization and complex phase of every entry of F_N, which supplies the right-hand side of the exact identity.",
+      "definitions": "The normalization is the reciprocal of the real square root of n. The exponent is −2πi times the two index values divided by n.",
+      "dependencies": "Real.sqrt, Real.pi, Complex.I and Complex.exp implement the scalar operations and the index values are cast into ℂ.",
+      "hypotheses": "The source domain makes n and its real square root positive, so the scalar divisions have their ordinary meaning.",
+      "nonvacuity": "At n = 6, the (0,0) entry is 1/√6 and the (1,1) entry has the nontrivial phase exp(−2πi/6).",
+      "quantifiers": "The Fourier identity ranges over all j and k in Fin n, and the entry formula uses their zero-based natural values.",
+      "scope_and_credit": "Barriga et al., §II.A p. 2, Eq. (4) and the stated ω immediately below, fix the normalization and negative exponential convention.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e53ecd80e098a7b3d3169c7067dd8088e9d817f98b87d1a765354d10528599a3",
+  "repository": "lean4human/L4H-20261209-171844-1BF9-BarrigaDFTCompositeGraphSufficiency",
+  "reviewer_operation": "site-review-DPogQ0tINtXEvJITd7WR-Tnj7CfPU14AXtkzrC5htTk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The dimension and allowance, connected graph and edge interval, coupling support, single exponential, phase and port equivalence, and exact Fourier kernel account for the frozen proposition. Equation (41) and Table I locate the conjecture. Equations (1)–(4), the paragraph after Eq. (17), and §III–III.A give its graph and matrix interpretation. The source credits all seven authors and offers numerical evidence and finite analytic examples. Equations (40) and (42) and the layout filters have separate mathematical scope.",
+  "source_digest": "7173651663fce5aa1602ad5fe06323daa7beb3b145cc834b6fa34489784dff35",
+  "target_id": "proposition"
+}
