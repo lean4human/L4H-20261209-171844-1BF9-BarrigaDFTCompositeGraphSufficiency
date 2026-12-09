@@ -9,5 +9,39 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-171844-1BF9-BarrigaDFTCompositeGraphSufficiency",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each composite integer $N\\ge 6$, let $\\ell_N$ start at $2$ for $N=6$ and increase by one at each successive composite dimension. Let $K_m$ be the complete graph on $m$ vertices. Does every connected simple graph $G$ on $N$ vertices with\n$$\n|E(K_{N-1})|-\\ell_N\\ \\le\\ |E(G)|\\ \\le\\ |E(K_N)|\n$$\nrealize the normalized $N$-dimensional discrete Fourier transform in a single stage of evolution with input and output phase shifts and port relabeling?",
+          "title": "Barriga et al.’s graph sufficiency conjecture for the discrete Fourier transform in composite dimensions",
+          "value": "An answer would tell whether the edge count alone guarantees a one-stage Fourier realization throughout the proposed range of connected graphs in composite dimensions."
+        },
+        "zh": {
+          "statement": "对合数维数 $N\\ge 6$，令 $\\ell_N$ 从 $N=6$ 时的 $2$ 起，随合数维数逐个增加 $1$。记 $K_m$ 为 $m$ 个顶点的完全图。每个有 $N$ 个顶点且边数满足\n$$\n|E(K_{N-1})|-\\ell_N\\ \\le\\ |E(G)|\\ \\le\\ |E(K_N)|\n$$\n的连通简单图 $G$，能否通过单段演化、输入和输出相移以及端口重新编号，实现归一化的 $N$ 维离散傅里叶变换？",
+          "title": "Barriga 等人的合数维离散傅里叶变换耦合图充分性猜想",
+          "value": "回答此题可判定在所猜想的边数区间内，仅凭边数能否保证合数维连通图存在单段傅里叶变换实现。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Edgar Barriga",
+          "Camila Muñoz",
+          "Alejandro Muñoz",
+          "Santiago Rojas-Rojas",
+          "Pablo Solano",
+          "Carla Hermann-Avigliano",
+          "Aldo Delgado"
+        ],
+        "locator": "§III.D, p. 11, second bullet, Eq. (41) and Table I.",
+        "path": "README.md",
+        "prior_credit": "Barriga et al. base Eq. (41) on finite-dimensional searches and give analytic six-mode examples. They report numerical support for the intervals at N = 6, 8 and 9, with only a partial overall search at N = 9. Their ten-mode examples are selected configurations. The paper poses the unrestricted composite-dimension assertion as a conjecture.",
+        "revision": "77804e61f7b26f69f381538d5f646fe8ece00b9a",
+        "sha256": "7173651663fce5aa1602ad5fe06323daa7beb3b145cc834b6fa34489784dff35"
+      },
+      "state": "preparing",
+      "target_digest": "c669055887b4074ef597fb967235d45f20ea636224586cc81293c3b47210a6db"
+    }
+  }
 }
