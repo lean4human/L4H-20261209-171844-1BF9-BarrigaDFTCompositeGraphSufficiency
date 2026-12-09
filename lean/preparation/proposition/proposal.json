@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each composite integer $N\\ge 6$, let $\\ell_N$ start at $2$ for $N=6$ and increase by one at each successive composite dimension.",
+      "id": "composite-dimensions-and-allowance",
+      "lean_fragment": "noncomputable def barrigaDftEdgeAllowance (n : ℕ) : ℕ := by\n  classical\n  exact 1 + ((Finset.range (n + 1)).filter (fun m => 6 ≤ m ∧ ¬ Nat.Prime m)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $K_m$ be the complete graph on $m$ vertices. Does every connected simple graph $G$ on $N$ vertices with\n$$\n|E(K_{N-1})|-\\ell_N\\ \\le\\ |E(G)|\\ \\le\\ |E(K_N)|\n$$\nrealize the normalized $N$-dimensional discrete Fourier transform in a single stage of evolution with input and output phase shifts and port relabeling?",
+      "id": "edge-interval-sufficiency",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n    6 ≤ n → ¬ Nat.Prime n → G.Connected →\n    Nat.choose (n - 1) 2 - barrigaDftEdgeAllowance n ≤ Nat.card G.edgeSet →\n    Nat.card G.edgeSet ≤ Nat.choose n 2 →\n    barrigaDftGraphRealizable G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Index the vertices by $0,\\ldots,N-1$. A realization consists of a real symmetric coupling matrix $C$ with freely chosen diagonal propagation constants. For distinct $j,k$, the coupling $C_{jk}$ is nonzero exactly when $\\{j,k\\}$ is an edge of $G$.",
+      "id": "labeling-and-coupling-support",
+      "lean_fragment": "def barrigaDftGraphRealizable {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∃ C : Matrix (Fin n) (Fin n) ℝ,\n    let A : Matrix (Fin n) (Fin n) ℂ := fun j k => -Complex.I * (C j k : ℂ)\n    let U := NormedSpace.exp A\n    (∀ j k, C j k = C k j) ∧\n    (∀ j k, j ≠ k → (C j k ≠ 0 ↔ G.Adj j k)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The interaction length is absorbed into $C$. Put $U=\\exp(-\\mathrm{i}C)$, the matrix exponential.",
+      "id": "single-matrix-evolution",
+      "lean_fragment": "    let A : Matrix (Fin n) (Fin n) ℂ := fun j k => -Complex.I * (C j k : ℂ)\n    let U := NormedSpace.exp A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There must exist row and column permutations $\\sigma,\\tau$ and real phases $\\theta_j,\\phi_k$ such that for every $j,k$,\n$$\ne^{\\mathrm{i}\\theta_j} U_{\\sigma(j),\\tau(k)} e^{\\mathrm{i}\\phi_k}\n= (F_N)_{jk}\n= \\frac{1}{\\sqrt N}\\exp\\!\\left(-\\frac{2\\pi\\mathrm{i}jk}{N}\\right).\n$$",
+      "id": "phase-and-port-equivalence",
+      "lean_fragment": "    ∃ (row col : Equiv.Perm (Fin n)) (outPhase inPhase : Fin n → ℝ),\n      ∀ j k,\n        Complex.exp (Complex.I * (outPhase j : ℂ)) *\n          U (row j) (col k) * Complex.exp (Complex.I * (inPhase k : ℂ)) =\n            barrigaDftEntry n j k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "= (F_N)_{jk}\n= \\frac{1}{\\sqrt N}\\exp\\!\\left(-\\frac{2\\pi\\mathrm{i}jk}{N}\\right).",
+      "id": "normalized-fourier-entries",
+      "lean_fragment": "noncomputable def barrigaDftEntry (n : ℕ) (j k : Fin n) : ℂ :=\n  (1 / (Real.sqrt (n : ℝ) : ℂ)) *\n    Complex.exp ((-2 : ℂ) * (Real.pi : ℂ) * Complex.I *\n      (j.val : ℂ) * (k.val : ℂ) / (n : ℂ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-77804e61f7b26f69f381538d5f646fe8ece00b9a",
+  "reading": {
+    "en": {
+      "contribution": "The target states the edge-count implication for every eligible finite simple graph and requires a generator whose evolution matches the Fourier matrix up to input and output phases and port relabeling.",
+      "credit": "Edgar Barriga, Camila Muñoz, Alejandro Muñoz, Santiago Rojas-Rojas, Pablo Solano, Carla Hermann-Avigliano, and Aldo Delgado state the conjecture in §III.D of arXiv:2609.05644v1 and give finite numerical evidence and analytic six-mode examples.",
+      "motivation": "Edge counts guide the search for single-stage Fourier interferometers. This conjecture asks whether the proposed interval guarantees exact realization for connected graphs in composite dimensions.",
+      "statement": "For each composite integer $N\\ge 6$, let $\\ell_N$ start at $2$ for $N=6$ and increase by one at each successive composite dimension. Let $K_m$ be the complete graph on $m$ vertices. Does every connected simple graph $G$ on $N$ vertices with\n$$\n|E(K_{N-1})|-\\ell_N\\ \\le\\ |E(G)|\\ \\le\\ |E(K_N)|\n$$\nrealize the normalized $N$-dimensional discrete Fourier transform in a single stage of evolution with input and output phase shifts and port relabeling?",
+      "title": "Barriga et al.’s graph sufficiency conjecture for the discrete Fourier transform in composite dimensions"
+    },
+    "zh": {
+      "contribution": "目标对每一张合格有限简单图要求单段实现。见证包括实对称耦合矩阵、输入与输出相移及端口重编号，要求演化矩阵经这些操作后逐项等于归一化傅里叶矩阵。",
+      "credit": "Edgar Barriga、Camila Muñoz、Alejandro Muñoz、Santiago Rojas-Rojas、Pablo Solano、Carla Hermann-Avigliano 和 Aldo Delgado 在 arXiv:2609.05644v1 第 III.D 节提出该猜想，并给出有限维数值证据和六模解析实例。",
+      "motivation": "耦合边数可用于指导单段傅里叶干涉仪的搜索。此猜想询问，合数维的连通图满足所给边数区间时，是否一定能精确实现傅里叶变换。",
+      "statement": "对合数维数 $N\\ge 6$，令 $\\ell_N$ 从 $N=6$ 时的 $2$ 起，随合数维数逐个增加 $1$。记 $K_m$ 为 $m$ 个顶点的完全图。每个有 $N$ 个顶点且边数满足\n$$\n|E(K_{N-1})|-\\ell_N\\ \\le\\ |E(G)|\\ \\le\\ |E(K_N)|\n$$\n的连通简单图 $G$，能否通过单段演化、输入和输出相移以及端口重新编号，实现归一化的 $N$ 维离散傅里叶变换？",
+      "title": "Barriga 等人的合数维离散傅里叶变换耦合图充分性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-171844-1BF9-BarrigaDFTCompositeGraphSufficiency",
+  "review_scope": {
+    "boundary_cases": "Both endpoints are included. Dimensions 6, 8, 9 and 10 give allowances 2, 3, 4 and 5. For n ≥ 6 the complete-graph lower count is at least the allowance before subtraction.",
+    "correspondence": {
+      "conclusion": "For each eligible graph, the exponential of the complex generator from one real symmetric support matrix becomes the normalized DFT after independent input and output phase shifts and port relabeling.",
+      "correspondence": "The inclusive finite count gives the allowance, binomial coefficients give complete-graph edge counts and the same existential witnesses serve all entries of the Fourier identity.",
+      "definitions": "The §III graph model assigns one mode per vertex and one off-diagonal coupling per edge. Equations (2) and (4) fix the evolution and Fourier kernel. Phases and port permutations appear in §II.A and §III.A.",
+      "hypotheses": "The dimension is at least six and nonprime. The simple graph on that many vertices is connected and its unordered edge count lies in the stated inclusive interval.",
+      "reviewer": "site-review-DPogQ0tINtXEvJITd7WR-Tnj7CfPU14AXtkzrC5htTk",
+      "scope": "The audit covers Eq. (41). The prime case, sparse composite case, polygonal model, and physical layout conditions have their own scopes. The numerical searches and analytic examples have finite scope.",
+      "source_statement": "The second bullet in §III.D, p. 11, states that the DFT arises from every graph in the closed edge interval of Eq. (41), with an allowance starting at dimension six."
+    },
+    "dependencies": "The frozen file imports Mathlib for finite graph cardinality and adjacency, permutations, square complex matrix algebra and scalar real and complex functions.",
+    "domains": "The dimensions are natural, indices belong to Fin n, coupling coefficients and phase angles are real, and the exponential and Fourier matrices have complex entries.",
+    "nonvacuity": "Complete graphs meet the antecedent at every eligible dimension. At dimension six a six-cycle with two added chords meets the lower edge bound.",
+    "preparer": "site-publication-77804e61f7b26f69f381538d5f646fe8ece00b9a",
+    "reviewer": "site-review-DPogQ0tINtXEvJITd7WR-Tnj7CfPU14AXtkzrC5htTk",
+    "source_sha256": "7173651663fce5aa1602ad5fe06323daa7beb3b145cc834b6fa34489784dff35",
+    "target_digest": "c669055887b4074ef597fb967235d45f20ea636224586cc81293c3b47210a6db"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Edgar Barriga",
+      "Camila Muñoz",
+      "Alejandro Muñoz",
+      "Santiago Rojas-Rojas",
+      "Pablo Solano",
+      "Carla Hermann-Avigliano",
+      "Aldo Delgado"
+    ],
+    "locator": "§III.D, p. 11, second bullet, Eq. (41) and Table I.",
+    "path": "README.md",
+    "prior_credit": "Barriga et al. base Eq. (41) on finite-dimensional searches and give analytic six-mode examples. They report numerical support for the intervals at N = 6, 8 and 9, with only a partial overall search at N = 9. Their ten-mode examples are selected configurations. The paper poses the unrestricted composite-dimension assertion as a conjecture.",
+    "revision": "77804e61f7b26f69f381538d5f646fe8ece00b9a",
+    "sha256": "7173651663fce5aa1602ad5fe06323daa7beb3b145cc834b6fa34489784dff35"
+  },
+  "source_digest": "7173651663fce5aa1602ad5fe06323daa7beb3b145cc834b6fa34489784dff35",
+  "sources": {
+    "README.md": {
+      "sha256": "7173651663fce5aa1602ad5fe06323daa7beb3b145cc834b6fa34489784dff35"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def barrigaDftEdgeAllowance (n : ℕ) : ℕ := by\n  classical\n  exact 1 + ((Finset.range (n + 1)).filter (fun m => 6 ≤ m ∧ ¬ Nat.Prime m)).card\n\nnoncomputable def barrigaDftEntry (n : ℕ) (j k : Fin n) : ℂ :=\n  (1 / (Real.sqrt (n : ℝ) : ℂ)) *\n    Complex.exp ((-2 : ℂ) * (Real.pi : ℂ) * Complex.I *\n      (j.val : ℂ) * (k.val : ℂ) / (n : ℂ))\n\ndef barrigaDftGraphRealizable {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∃ C : Matrix (Fin n) (Fin n) ℝ,\n    let A : Matrix (Fin n) (Fin n) ℂ := fun j k => -Complex.I * (C j k : ℂ)\n    let U := NormedSpace.exp A\n    (∀ j k, C j k = C k j) ∧\n    (∀ j k, j ≠ k → (C j k ≠ 0 ↔ G.Adj j k)) ∧\n    ∃ (row col : Equiv.Perm (Fin n)) (outPhase inPhase : Fin n → ℝ),\n      ∀ j k,\n        Complex.exp (Complex.I * (outPhase j : ℂ)) *\n          U (row j) (col k) * Complex.exp (Complex.I * (inPhase k : ℂ)) =\n            barrigaDftEntry n j k\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n    6 ≤ n → ¬ Nat.Prime n → G.Connected →\n    Nat.choose (n - 1) 2 - barrigaDftEdgeAllowance n ≤ Nat.card G.edgeSet →\n    Nat.card G.edgeSet ≤ Nat.choose n 2 →\n    barrigaDftGraphRealizable G\n",
+    "state": "preparing",
+    "target_digest": "c669055887b4074ef597fb967235d45f20ea636224586cc81293c3b47210a6db"
+  },
+  "target_id": "proposition"
+}
